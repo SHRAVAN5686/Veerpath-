@@ -1,1 +1,271 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeerPath - Defence Prep & Physical Portal</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#3d4f2f" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body { background-color: #0d1117; color: #f3f4f6; font-family: system-ui, sans-serif; }
+    .gold-text { color: #d4af37; }
+    .olive-bg { background-color: #2c3a22; }
+    .card-bg { background-color: #161b22; border: 1px solid #30363d; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="card-bg rounded-2xl p-6 w-full max-w-md shadow-2xl">
+      <div class="text-center mb-6">
+        <div class="w-16 h-16 mx-auto rounded-full olive-bg flex items-center justify-center text-2xl font-bold gold-text border-2 border-yellow-600">VP</div>
+        <h1 class="text-2xl font-bold gold-text mt-3">VeerPath Pro</h1>
+        <p class="text-gray-400 text-sm">Defence Exam & Physical Prep Portal</p>
+      </div>
+
+      <div class="flex gap-2 mb-4">
+        <button onclick="setRole('student')" id="btn-role-student" class="flex-1 py-2 rounded-lg font-semibold bg-yellow-600 text-black">Student</button>
+        <button onclick="setRole('teacher')" id="btn-role-teacher" class="flex-1 py-2 rounded-lg font-semibold bg-gray-700 text-white">Teacher</button>
+      </div>
+
+      <input id="auth-name" type="text" placeholder="पूरा नाम (Signup के लिए)" class="w-full p-3 mb-3 rounded-lg bg-gray-900 border border-gray-700 text-white" />
+      <input id="auth-email" type="email" placeholder="ईमेल (Email)" class="w-full p-3 mb-3 rounded-lg bg-gray-900 border border-gray-700 text-white" />
+      <input id="auth-password" type="password" placeholder="पासवर्ड (Password)" class="w-full p-3 mb-4 rounded-lg bg-gray-900 border border-gray-700 text-white" />
+
+      <div class="flex gap-2 mb-3">
+        <button onclick="handleAuth('login')" class="flex-1 py-3 rounded-lg bg-green-700 hover:bg-green-600 font-bold">Login</button>
+        <button onclick="handleAuth('signup')" class="flex-1 py-3 rounded-lg bg-yellow-600 hover:bg-yellow-500 text-black font-bold">Sign Up</button>
+      </div>
+      <button onclick="enterDemo()" class="w-full py-2 rounded-lg border border-gray-600 text-gray-300 text-sm hover:bg-gray-800">डेमो के लिए सीधे अंदर जाएं (Skip Login)</button>
+      <p id="auth-msg" class="text-center text-sm mt-3 text-yellow-400"></p>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="main-app" class="hidden flex-col min-h-screen">
+    <header class="olive-bg border-b border-yellow-700/50 p-4 flex justify-between items-center sticky top-0 z-20">
+      <div>
+        <h1 class="text-lg font-bold gold-text">VeerPath Pro</h1>
+        <p id="user-badge" class="text-xs text-gray-300">Student Portal</p>
+      </div>
+      <button onclick="logout()" class="px-3 py-1.5 bg-red-700/80 hover:bg-red-600 rounded-lg text-xs font-semibold">Logout</button>
+    </header>
+
+    <!-- Nav Tabs -->
+    <nav class="flex overflow-x-auto gap-2 p-3 bg-gray-900 border-b border-gray-800">
+      <button onclick="showTab('dashboard')" class="px-3 py-1.5 rounded-lg bg-yellow-600 text-black text-sm font-semibold whitespace-nowrap">डैशबोर्ड</button>
+      <button onclick="showTab('physical')" class="px-3 py-1.5 rounded-lg bg-gray-800 text-white text-sm whitespace-nowrap">1600m फिजिकल</button>
+      <button onclick="showTab('jobs')" class="px-3 py-1.5 rounded-lg bg-gray-800 text-white text-sm whitespace-nowrap">जॉब्स & रिजल्ट</button>
+      <button onclick="showTab('teacher')" id="tab-teacher-btn" class="px-3 py-1.5 rounded-lg bg-gray-800 text-white text-sm whitespace-nowrap">टीचर पैनल</button>
+    </nav>
+
+    <main class="p-4 flex-1 max-w-4xl w-full mx-auto space-y-4">
+      <!-- Dashboard Tab -->
+      <section id="tab-dashboard" class="space-y-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div class="card-bg p-4 rounded-xl">
+            <p class="text-xs text-gray-400">टारगेट परीक्षा</p>
+            <p class="text-lg font-bold gold-text mt-1">NDA / Agniveer</p>
+          </div>
+          <div class="card-bg p-4 rounded-xl">
+            <p class="text-xs text-gray-400">1600m बेस्ट टाइम</p>
+            <p id="best-run" class="text-lg font-bold text-green-400 mt-1">05:40 min</p>
+          </div>
+        </div>
+        <div class="card-bg p-4 rounded-xl">
+          <h2 class="font-bold gold-text mb-2">80/20 हाई-एक्यूरेसी स्ट्रेटजी</h2>
+          <ul class="text-sm text-gray-300 space-y-1 list-disc pl-5">
+            <li>पहले हाई-वेटेज टॉपिक्स (Maths, English, Defence GK) खत्म करें।</li>
+            <li>रोज़ सुबह 1600m रनिंग + पुश-अप्स और शाम को 1 मॉक टेस्ट।</li>
+            <li>नेगेटिव मार्किंग से बचने के लिए तुक्का न मारें—80% एक्यूरेसी रखें।</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Physical Tab -->
+      <section id="tab-physical" class="hidden space-y-4">
+        <div class="card-bg p-5 rounded-xl text-center">
+          <p class="text-sm text-gray-400">1600m रनिंग स्टॉपवॉच</p>
+          <div id="stopwatch" class="text-5xl font-mono font-bold gold-text my-4">00:00.0</div>
+          <div class="flex justify-center gap-3">
+            <button onclick="startStopTimer()" id="timer-btn" class="px-6 py-2 bg-green-700 rounded-lg font-bold">Start</button>
+            <button onclick="resetTimer()" class="px-6 py-2 bg-gray-700 rounded-lg font-bold">Reset</button>
+          </div>
+        </div>
+        <div class="card-bg p-4 rounded-xl space-y-3">
+          <h3 class="font-bold gold-text">आज का वर्कआउट सेव करें</h3>
+          <div class="grid grid-cols-3 gap-2">
+            <input id="w-pushups" type="number" placeholder="Push-ups" class="p-2 rounded bg-gray-900 border border-gray-700 text-sm" />
+            <input id="w-pullups" type="number" placeholder="Pull-ups" class="p-2 rounded bg-gray-900 border border-gray-700 text-sm" />
+            <input id="w-situps" type="number" placeholder="Sit-ups" class="p-2 rounded bg-gray-900 border border-gray-700 text-sm" />
+          </div>
+          <button onclick="saveWorkout()" class="w-full py-2.5 bg-yellow-600 text-black font-bold rounded-lg">Save Workout to Cloud</button>
+          <p id="workout-msg" class="text-xs text-green-400 text-center"></p>
+        </div>
+      </section>
+
+      <!-- Jobs Tab -->
+      <section id="tab-jobs" class="hidden space-y-4">
+        <div class="card-bg p-4 rounded-xl">
+          <div class="flex justify-between items-center mb-3">
+            <h2 class="font-bold gold-text">लेटेस्ट डिफेंस जॉब्स & अलर्ट्स</h2>
+            <button onclick="loadJobs()" class="text-xs text-blue-400 underline">Refresh</button>
+          </div>
+          <div id="jobs-list" class="space-y-2 text-sm text-gray-300">लोड हो रहा है...</div>
+        </div>
+      </section>
+
+      <!-- Teacher Tab -->
+      <section id="tab-teacher" class="hidden space-y-4">
+        <div class="card-bg p-4 rounded-xl space-y-3">
+          <h2 class="font-bold gold-text">नई डिफेंस जॉब / अलर्ट पब्लिश करें</h2>
+          <input id="j-title" type="text" placeholder="भर्ती का नाम (जैसे: Army Agniveer 2027)" class="w-full p-2.5 rounded bg-gray-900 border border-gray-700 text-sm" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="j-vac" type="text" placeholder="कुल पद (जैसे: 2500)" class="p-2.5 rounded bg-gray-900 border border-gray-700 text-sm" />
+            <input id="j-date" type="text" placeholder="लास्ट डेट (जैसे: 30 Jan 2027)" class="p-2.5 rounded bg-gray-900 border border-gray-700 text-sm" />
+          </div>
+          <button onclick="publishJob()" class="w-full py-2.5 bg-green-700 font-bold rounded-lg">Publish Live</button>
+          <p id="job-msg" class="text-xs text-green-400 text-center"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // === SUPABASE CONFIG ===
+    const SUPABASE_URL = "YOUR_PROJECT_URL_HERE"; // <-- यहाँ अपना https://xxxx.supabase.co डालें
+    const SUPABASE_KEY = "sb_publishable_J_9XT9RVKMxn74NW8KnkPQ_zAKZmmIx";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let selectedRole = 'student';
+    let currentUser = null;
+
+    function setRole(role) {
+      selectedRole = role;
+      document.getElementById('btn-role-student').className = role === 'student' ? 'flex-1 py-2 rounded-lg font-semibold bg-yellow-600 text-black' : 'flex-1 py-2 rounded-lg font-semibold bg-gray-700 text-white';
+      document.getElementById('btn-role-teacher').className = role === 'teacher' ? 'flex-1 py-2 rounded-lg font-semibold bg-yellow-600 text-black' : 'flex-1 py-2 rounded-lg font-semibold bg-gray-700 text-white';
+    }
+
+    async function handleAuth(type) {
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value.trim();
+      const name = document.getElementById('auth-name').value.trim();
+      const msg = document.getElementById('auth-msg');
+      if (!email || !password) { msg.textContent = "कृपया ईमेल और पासवर्ड दोनों डालें।"; return; }
+
+      if (type === 'signup') {
+        const { data, error } = await supabaseClient.auth.signUp({ email, password });
+        if (error) { msg.textContent = error.message; return; }
+        if (data.user) {
+          await supabaseClient.from('profiles').insert([{ id: data.user.id, full_name: name || 'Cadet', role: selectedRole }]);
+        }
+        msg.textContent = "अकाउंट बन गया! अब Login दबाएं।";
+      } else {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) { msg.textContent = error.message; return; }
+        currentUser = data.user;
+        openApp(selectedRole, email);
+      }
+    }
+
+    function enterDemo() {
+      currentUser = null;
+      openApp(selectedRole, 'Demo User');
+    }
+
+    function openApp(role, label) {
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('main-app').classList.remove('hidden');
+      document.getElementById('main-app').classList.add('flex');
+      document.getElementById('user-badge').textContent = `${role.toUpperCase()} • ${label}`;
+      loadJobs();
+    }
+
+    async function logout() {
+      await supabaseClient.auth.signOut();
+      location.reload();
+    }
+
+    function showTab(tab) {
+      ['dashboard', 'physical', 'jobs', 'teacher'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.add('hidden');
+      });
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+    }
+
+    // Stopwatch
+    let timerInterval = null, elapsed = 0;
+    function startStopTimer() {
+      const btn = document.getElementById('timer-btn');
+      if (timerInterval) {
+        clearInterval(timerInterval); timerInterval = null; btn.textContent = 'Start';
+      } else {
+        const start = Date.now() - elapsed;
+        timerInterval = setInterval(() => {
+          elapsed = Date.now() - start;
+          const m = String(Math.floor(elapsed / 60000)).padStart(2, '0');
+          const s = String(Math.floor((elapsed % 60000) / 1000)).padStart(2, '0');
+          const ds = Math.floor((elapsed % 1000) / 100);
+          document.getElementById('stopwatch').textContent = `${m}:${s}.${ds}`;
+        }, 100);
+        btn.textContent = 'Pause';
+      }
+    }
+    function resetTimer() {
+      clearInterval(timerInterval); timerInterval = null; elapsed = 0;
+      document.getElementById('stopwatch').textContent = '00:00.0';
+      document.getElementById('timer-btn').textContent = 'Start';
+    }
+
+    async function saveWorkout() {
+      const run_time = document.getElementById('stopwatch').textContent;
+      const pushups = Number(document.getElementById('w-pushups').value || 0);
+      const pullups = Number(document.getElementById('w-pullups').value || 0);
+      const situps = Number(document.getElementById('w-situps').value || 0);
+      const msg = document.getElementById('workout-msg');
+      if (!currentUser) { msg.textContent = "डेमो मोड में सेव हुआ! (असली सेव के लिए Login करें)"; return; }
+      const { error } = await supabaseClient.from('workouts').insert([{ user_id: currentUser.id, run_time, pushups, pullups, situps }]);
+      msg.textContent = error ? error.message : "वर्कआउट डेटाबेस में सेव हो गया!";
+    }
+
+    async function loadJobs() {
+      const list = document.getElementById('jobs-list');
+      const { data, error } = await supabaseClient.from('jobs').select('*').order('id', { ascending: false });
+      if (error || !data || data.length === 0) {
+        list.innerHTML = `<div class="p-3 rounded bg-gray-900 border border-gray-700">अभी कोई नई जॉब नहीं डाली गई है। टीचर पैनल से पब्लिश करें!</div>`;
+        return;
+      }
+      list.innerHTML = data.map(j => `
+        <div class="p-3 rounded-lg bg-gray-900 border border-gray-700 flex justify-between items-center">
+          <div>
+            <p class="font-bold text-white">${j.title}</p>
+            <p class="text-xs text-gray-400">पद: ${j.vacancies} • लास्ट डेट: ${j.last_date}</p>
+          </div>
+          <span class="px-2 py-1 rounded bg-green-800 text-xs">Active</span>
+        </div>
+      `).join('');
+    }
+
+    async function publishJob() {
+      const title = document.getElementById('j-title').value.trim();
+      const vacancies = document.getElementById('j-vac').value.trim();
+      const last_date = document.getElementById('j-date').value.trim();
+      const msg = document.getElementById('job-msg');
+      if (!title) { msg.textContent = "भर्ती का नाम लिखें।"; return; }
+      const { error } = await supabaseClient.from('jobs').insert([{ title, vacancies, last_date }]);
+      if (error) { msg.textContent = error.message; return; }
+      msg.textContent = "जॉब लाइव पब्लिश हो गई!";
+      document.getElementById('j-title').value = '';
+      loadJobs();
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

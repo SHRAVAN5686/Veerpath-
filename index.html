@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeerPath Pro — Defence Exam Preparation, Courses, Physical Tracker &amp; SSB Lab</title>
+  <meta name="description" content="Complete defence education portal for NDA, CDS, AFCAT, Agniveer, CAPF & SSB. Explore structured courses, mock tests, 1600m physical tracker, and student learning dashboard." />
+  <meta name="keywords" content="NDA Foundation, NDA Complete Course, CDS Complete Course, AFCAT Preparation, Agniveer Preparation, SSB Preparation, 1600m army running tracker, VeerPath Pro" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="VeerPath Pro" />
+  <link rel="canonical" href="https://veerpathpro.vercel.app/" />
+
+  <!-- Open Graph / Social SEO -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="VeerPath Pro — Defence Education & Learning Portal" />
+  <meta property="og:description" content="NDA, CDS, AFCAT, Agniveer & SSB courses with live classes, mock tests, 1600m physical tracker, and student dashboard." />
+  <meta property="og:url" content="https://veerpathpro.vercel.app/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VeerPath Pro — Defence Exam Preparation" />
+
+  <!-- Fast Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- All-in-One JSON-LD Schema: Organization, Courses, Breadcrumb, FAQ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "EducationalOrganization",
+        "name": "VeerPath Pro",
+        "url": "https://veerpathpro.vercel.app/",
+        "description": "Defence exam coaching and physical preparation platform for NDA, CDS, AFCAT, Agniveer, CAPF, and SSB.",
+        "areaServed": "IN",
+        "availableLanguage": ["en", "hi"]
+      },
+      {
+        "@type": "ItemList",
+        "name": "Defence Courses Catalogue",
+        "itemListElement": [
+          { "@type": "Course", "position": 1, "name": "NDA Foundation", "provider": { "@type": "Organization", "name": "VeerPath Pro" } },
+          { "@type": "Course", "position": 2, "name": "NDA Complete Course", "provider": { "@type": "Organization", "name": "VeerPath Pro" } },
+          { "@type": "Course", "position": 3, "name": "CDS Complete Course", "provider": { "@type": "Organization", "name": "VeerPath Pro" } },
+          { "@type": "Course", "position": 4, "name": "AFCAT Preparation", "provider": { "@type": "Organization", "name": "VeerPath Pro" } },
+          { "@type": "Course", "position": 5, "name": "Agniveer Preparation", "provider": { "@type": "Organization", "name": "VeerPath Pro" } },
+          { "@type": "Course", "position": 6, "name": "SSB Preparation", "provider": { "@type": "Organization", "name": "VeerPath Pro" } }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://veerpathpro.vercel.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Courses", "item": "https://veerpathpro.vercel.app/#courses" },
+          { "@type": "ListItem", "position": 3, "name": "Student Portal", "item": "https://veerpathpro.vercel.app/#student" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I access my courses after enrollment?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Immediately after enrolling, VeerPath Pro redirects you to your Student Learning Portal where you can access lectures, notes, mock tests, and physical tracker." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is VeerPath Pro available in both Hindi and English?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes, you can switch between English and Hindi anytime using the language toggle in the header." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Razorpay Checkout SDK (Deferred for fast initial load) -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+
+  <!-- Google AdSense Script (Uncomment & add your Publisher ID after approval) -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+  <style>
+    :root {
+      --bg: #f4f7fc;
+      --surface: #ffffff;
+      --surface-alt: #edf2fa;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #f59e0b;
+      --success: #059669;
+      --danger: #dc2626;
+      --text: #0f172a;
+      --muted: #52607a;
+      --border: #e2e8f0;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-alt: #1b2742;
+      --primary: #3b82f6;
+      --primary-dark: #60a5fa;
+      --accent: #fbbf24;
+      --success: #10b981;
+      --danger: #f87171;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .hidden { display: none !important; }
+    .mono { font-variant-numeric: tabular-nums; font-weight: 700; }
+
+    /* Top Announcement Bar */
+    .top-notice {
+      background: #1e3a8a; color: #fff; font-size: 0.76rem;
+      padding: 6px 14px; text-align: center; font-weight: 600;
+    }
+
+    /* Main Header */
+    .header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: var(--primary); color: #fff;
+      display: grid; place-items: center; font-weight: 800; font-size: 0.95rem;
+    }
+    .brand-title { font-weight: 800; font-size: 1.05rem; color: var(--primary-dark); line-height: 1.1; }
+    .brand-sub { font-size: 0.65rem; color: var(--muted); font-weight: 600; letter-spacing: 0.06em; }
+
+    .nav-links { display: flex; gap: 14px; align-items: center; }
+    .nav-link {
+      background: none; border: none; color: var(--text); font-weight: 600;
+      font-size: 0.84rem; cursor: pointer; padding: 4px 2px;
+    }
+    .nav-link.active, .nav-link:hover { color: var(--primary); }
+
+    .header-actions { display: flex; align-items: center; gap: 6px; }
+    .icon-btn {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      color: var(--text); padding: 6px 10px; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    }
+    .btn {
+      background: var(--primary); color: #fff; border: none;
+      padding: 8px 14px; border-radius: 8px; font-weight: 600;
+      font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn:hover { filter: brightness(1.06); }
+    .btn-outline { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-amber { background: var(--accent); color: #0f172a; }
+    .btn-sm { padding: 5px 10px; font-size: 0.76rem; }
+
+    /* Mobile Sub-Nav */
+    .mobile-nav {
+      display: none; background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 8px 12px; gap: 6px; overflow-x: auto; scrollbar-width: none;
+    }
+    .mobile-nav::-webkit-scrollbar { display: none; }
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .mobile-nav { display: flex; }
+    }
+    .pill {
+      white-space: nowrap; background: var(--surface-alt); border: 1px solid var(--border);
+      color: var(--text); padding: 5px 12px; border-radius: 99px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Layout Helpers */
+    .container { max-width: 1180px; margin: 0 auto; padding: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block; padding: 3px 8px; border-radius: 99px;
+      font-size: 0.7rem; font-weight: 700;
+    }
+    .badge-blue { background: rgba(29, 78, 216, 0.12); color: var(--primary); }
+    .badge-green { background: rgba(5, 150, 105, 0.14); color: var(--success); }
+    .badge-amber { background: rgba(245, 158, 11, 0.16); color: #b45309; }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(120deg, #1e3a8a 0%, #1d4ed8 65%, #2563eb 100%);
+      color: #fff; border-radius: 16px; padding: 28px 24px;
+      display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 20px; align-items: center;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 768px) { .hero { grid-template-columns: 1fr; padding: 20px 16px; } }
+    .hero h1 { font-size: 1.85rem; line-height: 1.2; margin: 10px 0; font-weight: 800; }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+    }
+    .hero-stat-box {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px; padding: 12px; text-align: center;
+    }
+    .hero-stat-box strong { display: block; font-size: 1.35rem; }
+
+    /* Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 900px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .grid-3, .grid-2, .grid-4 { grid-template-columns: 1fr; } }
+
+    /* Catalogue Layout (matching Ria LMS image) */
+    .catalogue-layout { display: grid; grid-template-columns: 240px 1fr; gap: 16px; }
+    @media (max-width: 820px) { .catalogue-layout { grid-template-columns: 1fr; } }
+    .input, select, textarea {
+      width: 100%; background: var(--surface-alt); border: 1px solid var(--border);
+      color: var(--text); padding: 8px 10px; border-radius: 8px; font-family: inherit; font-size: 0.84rem;
+    }
+
+    /* Course Card */
+    .course-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+      transition: transform 0.15s;
+    }
+    .course-card:hover { transform: translateY(-2px); }
+    .course-banner {
+      padding: 14px; color: #fff; font-weight: 800; font-size: 1rem;
+      display: flex; justify-content: space-between; align-items: flex-start; min-height: 76px;
+    }
+    .course-body { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .course-meta { font-size: 0.76rem; color: var(--muted); display: flex; justify-content: space-between; }
+
+    /* Student Portal Dashboard (matching Learnify image) */
+    .portal-shell { display: grid; grid-template-columns: 220px 1fr; gap: 16px; }
+    @media (max-width: 820px) { .portal-shell { grid-template-columns: 1fr; } }
+    .portal-sidebar {
+      background: var(--primary); color: #fff; border-radius: 14px; padding: 14px;
+      display: flex; flex-direction: column; gap: 4px; height: fit-content;
+    }
+    .portal-nav-btn {
+      background: transparent; border: none; color: rgba(255,255,255,0.85);
+      text-align: left; padding: 9px 12px; border-radius: 8px; cursor: pointer;
+      font-weight: 600; font-size: 0.82rem;
+    }
+    .portal-nav-btn:hover, .portal-nav-btn.active { background: rgba(255,255,255,0.2); color: #fff; }
+    .welcome-dark {
+      background: #0f172a; color: #fff; border-radius: 14px; padding: 18px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 14px;
+    }
+    .progress-bar { height: 8px; background: var(--surface-alt); border-radius: 99px; overflow: hidden; margin: 6px 0; }
+    .progress-fill { height: 100%; background: var(--primary); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--primary-dark); font-weight: 700; }
+
+    /* AdSense Slot */
+    .ad-slot {
+      border: 1px dashed var(--border); background: var(--surface-alt);
+      border-radius: 10px; padding: 12px; text-align: center;
+      font-size: 0.72rem; color: var(--muted); margin: 14px 0;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 20px 16px; margin-top: 24px; text-align: center; font-size: 0.78rem; color: var(--muted);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 8px; }
+    .footer-links button { background: none; border: none; color: var(--primary-dark); font-weight: 600; cursor: pointer; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      display: grid; place-items: center; z-index: 80; padding: 14px;
+    }
+    .modal {
+      background: var(--surface); border-radius: 14px; padding: 20px;
+      max-width: 520px; width: 100%; max-height: 85vh; overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-notice" data-i18n="top_notice">🚀 Admissions Open for NDA, CDS, AFCAT, Agniveer &amp; SSB Batches 2027 — Flat 20% Scholarship!</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="brand" onclick="goView('home')">
+    <div class="brand-logo">VP</div>
+    <div>
+      <div class="brand-title">VeerPath Pro</div>
+      <div class="brand-sub" data-i18n="tagline">DEFENCE EDUCATION</div>
+    </div>
+  </div>
+
+  <nav class="nav-links">
+    <button class="nav-link active" data-view="home" onclick="goView('home')" data-i18n="nav_home">Home</button>
+    <button class="nav-link" data-view="courses" onclick="goView('courses')" data-i18n="nav_courses">All Courses</button>
+    <button class="nav-link" data-view="student" onclick="goView('student')" data-i18n="nav_student">Student Portal</button>
+    <button class="nav-link" data-view="admin" onclick="goView('admin')" data-i18n="nav_admin">Admin / Teacher</button>
+    <button class="nav-link" data-view="updates" onclick="goView('updates')" data-i18n="nav_updates">Defence Updates</button>
+  </nav>
+
+  <div class="header-actions">
+    <button class="icon-btn" id="lang-btn" onclick="toggleLang()">हिं</button>
+    <button class="icon-btn" id="theme-btn" onclick="toggleTheme()">🌙</button>
+    <button class="btn btn-sm" onclick="goView('student')" data-i18n="btn_login">Portal Login</button>
+  </div>
+</header>
+
+<div class="mobile-nav">
+  <button class="pill active" data-view="home" onclick="goView('home')" data-i18n="nav_home">Home</button>
+  <button class="pill" data-view="courses" onclick="goView('courses')" data-i18n="nav_courses">All Courses</button>
+  <button class="pill" data-view="student" onclick="goView('student')" data-i18n="nav_student">Student Portal</button>
+  <button class="pill" data-view="admin" onclick="goView('admin')" data-i18n="nav_admin">Admin / Teacher</button>
+  <button class="pill" data-view="updates" onclick="goView('updates')" data-i18n="nav_updates">Updates</button>
+</div>
+
+<main class="container">
+
+  <!-- ==================== 1. HOMEPAGE ==================== -->
+  <section id="view-home" class="view">
+    <div class="hero">
+      <div>
+        <span class="badge" style="background:#f59e0b;color:#0f172a;" data-i18n="hero_badge">🇮🇳 India's Trusted Defence Learning Portal</span>
+        <h1 data-i18n="hero_title">Your Complete Path to Armed Forces Selection</h1>
+        <p style="opacity:0.9;margin-bottom:14px;" data-i18n="hero_desc">Find your defence exam &amp; course right from the homepage — NDA, CDS, AFCAT, Agniveer &amp; SSB with live classes, mock tests, and 1600m physical tracking.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-amber" onclick="goView('courses')" data-i18n="btn_explore">Explore Courses</button>
+          <button class="btn" style="background:rgba(255,255,255,0.2);" onclick="goView('student')" data-i18n="btn_dashboard">Open Student Portal</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat-box"><strong>15,000+</strong><span style="font-size:0.75rem;" data-i18n="st_students">Active Aspirants</span></div>
+        <div class="hero-stat-box"><strong>500+</strong><span style="font-size:0.75rem;" data-i18n="st_sel">Recommended</span></div>
+        <div class="hero-stat-box"><strong>05:40</strong><span style="font-size:0.75rem;" data-i18n="st_run">1600m Target</span></div>
+        <div class="hero-stat-box"><strong>100%</strong><span style="font-size:0.75rem;" data-i18n="st_biling">Hindi &amp; English</span></div>
+      </div>
+    </div>
+
+    <!-- Direct Exam & Course Access (Change #1 from screenshot) -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h2 style="font-size:1.2rem;" data-i18n="home_courses_title">Popular Defence Courses</h2>
+      <button class="btn btn-outline btn-sm" onclick="goView('courses')" data-i18n="view_all">View All Courses →</button>
+    </div>
+    <div class="grid-3" id="home-course-grid"></div>
+
+    <!-- Faculty & Mentors -->
+    <div class="card" style="margin-top:16px;">
+      <h2 style="font-size:1.15rem;margin-bottom:12px;" data-i18n="faculty_title">Faculty &amp; Mentors</h2>
+      <div class="grid-3">
+        <div style="background:var(--surface-alt);padding:12px;border-radius:10px;">
+          <strong>Col. R. S. Rathore (Retd.)</strong>
+          <div style="font-size:0.78rem;color:var(--muted);">SSB Interview &amp; GTO Specialist</div>
+        </div>
+        <div style="background:var(--surface-alt);padding:12px;border-radius:10px;">
+          <strong>Prof. Amit Sharma</strong>
+          <div style="font-size:0.78rem;color:var(--muted);">NDA &amp; CDS Mathematics (12+ yrs)</div>
+        </div>
+        <div style="background:var(--surface-alt);padding:12px;border-radius:10px;">
+          <strong>Subedar Vikram Singh</strong>
+          <div style="font-size:0.78rem;color:var(--muted);">1600m Army Physical &amp; Fitness Coach</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results & Success Stories -->
+    <div class="card">
+      <h2 style="font-size:1.15rem;margin-bottom:10px;" data-i18n="trust_title">Results &amp; Success Stories</h2>
+      <div class="grid-3">
+        <div style="border-left:3px solid var(--success);padding-left:10px;">
+          <strong>Cadet Aman Singh — NDA</strong>
+          <p style="font-size:0.8rem;color:var(--muted);">"Mock tests and daily 1600m tracking helped me clear written &amp; SSB together."</p>
+        </div>
+        <div style="border-left:3px solid var(--primary);padding-left:10px;">
+          <strong>Cadet Priya Verma — AFCAT</strong>
+          <p style="font-size:0.8rem;color:var(--muted);">"Bilingual notes made Maths and Reasoning very easy to revise."</p>
+        </div>
+        <div style="border-left:3px solid var(--accent);padding-left:10px;">
+          <strong>Cadet Rohit Yadav — Agniveer</strong>
+          <p style="font-size:0.8rem;color:var(--muted);">"My 1600m timing dropped from 06:10 to 05:24 in 6 weeks."</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ad-slot" data-i18n="ad_label">Responsive Advertisement Slot (Google AdSense)</div>
+  </section>
+
+  <!-- ==================== 2. COURSE CATALOGUE ==================== -->
+  <section id="view-courses" class="view hidden">
+    <h1 style="font-size:1.45rem;margin-bottom:12px;" data-i18n="cat_title">Explore Our Defence Courses</h1>
+    <div class="catalogue-layout">
+      <aside class="card" style="height:fit-content;">
+        <h3 style="margin-bottom:10px;" data-i18n="filter_title">Filters</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <input class="input" id="f-search" placeholder="Search courses..." oninput="renderCatalogue()" />
+          <select id="f-cat" onchange="renderCatalogue()">
+            <option value="all">All Categories</option>
+            <option value="NDA">NDA</option>
+            <option value="CDS">CDS</option>
+            <option value="AFCAT">AFCAT</option>
+            <option value="Agniveer">Agniveer</option>
+            <option value="SSB">SSB</option>
+          </select>
+          <select id="f-type" onchange="renderCatalogue()">
+            <option value="all">All Types</option>
+            <option value="Paid">Paid</option>
+            <option value="Free">Free</option>
+          </select>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('f-search').value='';document.getElementById('f-cat').value='all';document.getElementById('f-type').value='all';renderCatalogue();">Reset Filters</button>
+        </div>
+      </aside>
+      <div>
+        <div class="grid-3" id="catalogue-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== COURSE DETAIL PAGE (Change #2: Individual SEO-indexed view) ==================== -->
+  <section id="view-detail" class="view hidden">
+    <button class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="goView('courses')">← Back to Courses</button>
+    <div class="card" id="detail-content"></div>
+  </section>
+
+  <!-- ==================== 3. STUDENT LEARNING PORTAL ==================== -->
+  <section id="view-student" class="view hidden">
+    <div class="portal-shell">
+      <aside class="portal-sidebar">
+        <div style="font-weight:800;font-size:1rem;padding:6px 10px;border-bottom:1px solid rgba(255,255,255,0.2);margin-bottom:6px;">Student Portal</div>
+        <button class="portal-nav-btn active" onclick="stTab('overview',this)">🏠 My Courses &amp; Overview</button>
+        <button class="portal-nav-btn" onclick="stTab('lectures',this)">🎥 Video &amp; Live Classes</button>
+        <button class="portal-nav-btn" onclick="stTab('physical',this)">🏃 Physical Tracker (1600m)</button>
+        <button class="portal-nav-btn" onclick="stTab('mock',this)">📝 Mock Tests &amp; Results</button>
+        <button class="portal-nav-btn" onclick="stTab('ssb',this)">⚔️ SSB Practice (WAT/SRT)</button>
+        <button class="portal-nav-btn" onclick="stTab('payments',this)">💳 Payment History</button>
+      </aside>
+
+      <div>
+        <div id="st-overview" class="st-panel">
+          <div class="welcome-dark">
+            <div>
+              <h2 style="font-size:1.3rem;">Welcome back, Cadet! 👋</h2>
+              <p style="font-size:0.82rem;opacity:0.8;">Continue your preparation and complete today's targets.</p>
+            </div>
+            <div style="display:flex;gap:14px;text-align:center;">
+              <div><strong class="mono" style="font-size:1.2rem;color:#fbbf24;" id="st-enrolled-count">1</strong><div style="font-size:0.7rem;opacity:0.8;">Enrolled</div></div>
+              <div><strong class="mono" style="font-size:1.2rem;color:#34d399;">7 Days</strong><div style="font-size:0.7rem;opacity:0.8;">Streak</div></div>
+              <div><strong class="mono" style="font-size:1.2rem;color:#60a5fa;">05:32</strong><div style="font-size:0.7rem;opacity:0.8;">1600m Best</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>My Enrolled Courses (Continue Learning)</h3>
+            <div id="my-courses-list" style="display:flex;flex-direction:column;gap:10px;margin-top:8px;"></div>
+          </div>
+        </div>
+
+        <div id="st-lectures" class="st-panel hidden">
+          <div class="card">
+            <h3>Upcoming Live Classes &amp; PDF Notes</h3>
+            <div class="table-wrap">
+              <table>
+                <tr><th>Class / Topic</th><th>Faculty</th><th>Time</th><th>Action</th></tr>
+                <tr><td>NDA Trigonometry Live</td><td>Prof. Amit Sharma</td><td><span class="badge badge-green">LIVE</span></td><td><button class="btn btn-sm" onclick="alert('Joining live class stream...')">Join Now</button></td></tr>
+                <tr><td>SSB WAT Strategy PDF</td><td>Col. R. S. Rathore</td><td>Recorded</td><td><button class="btn btn-outline btn-sm" onclick="alert('Downloading PDF notes...')">Download PDF</button></td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="st-physical" class="st-panel hidden">
+          <div class="card">
+            <h3>1600m Army Physical Tracker</h3>
+            <div class="mono" style="font-size:2.4rem;text-align:center;color:var(--primary);padding:10px 0;" id="sw-disp">00:00.00</div>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;">
+              <button class="btn btn-success btn-sm" id="sw-btn" onclick="swToggle()">Start</button>
+              <button class="btn btn-outline btn-sm" onclick="swSave()">Save Log</button>
+              <button class="btn btn-outline btn-sm" onclick="swReset()">Reset</button>
+            </div>
+            <div class="table-wrap">
+              <table><thead><tr><th>Date</th><th>1600m Time</th><th>Status</th></tr></thead><tbody id="phys-logs"></tbody></table>
+            </div>
+          </div>
+        </div>
+
+        <div id="st-mock" class="st-panel hidden">
+          <div class="card">
+            <h3>Quick Defence Mock Test</h3>
+            <div id="quiz-box"></div>
+            <button class="btn btn-success btn-sm" style="margin-top:10px;" onclick="submitQuiz()">Submit &amp; Analyze</button>
+            <div id="quiz-out" style="margin-top:8px;"></div>
+          </div>
+        </div>
+
+        <div id="st-ssb" class="st-panel hidden">
+          <div class="card">
+            <h3>SSB WAT Practice (15s Timer)</h3>
+            <div style="font-size:1.6rem;font-weight:800;color:var(--primary);text-align:center;padding:8px 0;" id="wat-word">COURAGE</div>
+            <input class="input" id="wat-inp" placeholder="Write a positive officer-like sentence..." />
+            <div style="display:flex;gap:8px;margin-top:8px;">
+              <button class="btn btn-sm" onclick="nextWat()">Save &amp; Next Word</button>
+              <span class="badge badge-amber" id="wat-count">0 Saved</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="st-payments" class="st-panel hidden">
+          <div class="card">
+            <h3>Payment History</h3>
+            <div class="table-wrap">
+              <table><thead><tr><th>Course</th><th>Amount</th><th>Status</th></tr></thead><tbody id="pay-history"></tbody></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. ADMIN & TEACHER PORTAL ==================== -->
+  <section id="view-admin" class="view hidden">
+    <h1 style="font-size:1.45rem;margin-bottom:12px;">Admin &amp; Teacher Portal</h1>
+    <div class="grid-4" style="margin-bottom:14px;">
+      <div class="card" style="margin:0;"><div style="color:var(--muted);font-size:0.78rem;">Total Students</div><strong style="font-size:1.4rem;color:var(--primary);">15,240</strong></div>
+      <div class="card" style="margin:0;"><div style="color:var(--muted);font-size:0.78rem;">Active Batches</div><strong style="font-size:1.4rem;color:var(--success);">18</strong></div>
+      <div class="card" style="margin:0;"><div style="color:var(--muted);font-size:0.78rem;">Attendance Today</div><strong style="font-size:1.4rem;">92%</strong></div>
+      <div class="card" style="margin:0;"><div style="color:var(--muted);font-size:0.78rem;">Faculty Members</div><strong style="font-size:1.4rem;">24</strong></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Publish New Course / Batch Announcement</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <input class="input" id="adm-title" placeholder="Course or Lecture Title" />
+          <input class="input" id="adm-msg" placeholder="Notification details for students..." />
+          <button class="btn" onclick="alert('Published to Student Portal & Defence Updates!')">Publish Update</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Management Modules</h3>
+        <ul style="padding-left:18px;font-size:0.84rem;color:var(--muted);line-height:1.8;">
+          <li>Course &amp; Batch Management</li>
+          <li>Student &amp; Faculty Management</li>
+          <li>Attendance &amp; Lecture Upload</li>
+          <li>Test Creation &amp; Result Analysis</li>
+          <li>Payment Management &amp; Reports</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DEFENCE UPDATES / BLOG (AdSense Content Hub) ==================== -->
+  <section id="view-updates" class="view hidden">
+    <h1 style="font-size:1.45rem;margin-bottom:12px;">Blog / Defence Updates &amp; Notifications</h1>
+    <div class="grid-2">
+      <div class="card">
+        <span class="badge badge-green">Updated</span>
+        <h3 style="margin-top:6px;">NDA 2027 Preparation Strategy (80/20 Rule)</h3>
+        <p style="font-size:0.84rem;color:var(--muted);">Focus on high-weightage Mathematics chapters like Trigonometry, Calculus, and Matrices alongside daily English vocabulary.</p>
+      </div>
+      <div class="card">
+        <span class="badge badge-blue">Physical</span>
+        <h3 style="margin-top:6px;">How to Hit Sub-05:40 in 1600m Army Run</h3>
+        <p style="font-size:0.84rem;color:var(--muted);">Structured weekly plan combining 400m interval sprints, long endurance runs, and push-up/pull-up recovery.</p>
+      </div>
+    </div>
+    <div class="ad-slot">Responsive Advertisement Slot (Google AdSense)</div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-links">
+    <button onclick="openPolicy('about')">About VeerPath</button>
+    <button onclick="openPolicy('privacy')">Privacy Policy</button>
+    <button onclick="openPolicy('terms')">Terms &amp; Conditions</button>
+    <button onclick="openPolicy('contact')">Contact &amp; Admission</button>
+  </div>
+  <div>© 2026 VeerPath Pro Defence Education Portal. All rights reserved.</div>
+</footer>
+
+<!-- POLICY MODAL -->
+<div class="modal-bg hidden" id="policy-modal" onclick="if(event.target===this)this.classList.add('hidden')">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <h3 id="pm-title">Policy</h3>
+      <button class="icon-btn" onclick="document.getElementById('policy-modal').classList.add('hidden')">✕</button>
+    </div>
+    <div id="pm-body" style="font-size:0.84rem;color:var(--muted);"></div>
+  </div>
+</div>
+
+<script>
+  const RAZORPAY_KEY_ID = "rzp_test_XXXXXXXXXXXXXX";
+
+  const courses = [
+    { id: "nda-foundation", cat: "NDA", title: "NDA Foundation", type: "Paid", price: 2999, color: "#1e3a8a", faculty: "Prof. Amit Sharma", lang: "Hindi & English", lectures: 180, validity: "12 Months", desc: "Strong foundation batch for Class 11 & 12 students targeting NDA Maths & GAT." },
+    { id: "nda-complete", cat: "NDA", title: "NDA Complete Course", type: "Paid", price: 3999, color: "#1d4ed8", faculty: "Prof. Amit Sharma", lang: "Hindi & English", lectures: 260, validity: "12 Months", desc: "Full syllabus coverage with 80/20 high-weightage strategy, PYQs, and mock tests." },
+    { id: "cds-complete", cat: "CDS", title: "CDS Complete Course", type: "Paid", price: 3499, color: "#0f766e", faculty: "Dr. R. K. Verma", lang: "Hindi & English", lectures: 220, validity: "12 Months", desc: "Complete preparation for IMA, INA, AFA, and OTA written exams." },
+    { id: "afcat-prep", cat: "AFCAT", title: "AFCAT Preparation", type: "Paid", price: 2499, color: "#4338ca", faculty: "Sqn Ldr (Retd.) K. Nair", lang: "English & Hindi", lectures: 140, validity: "6 Months", desc: "Speed-focused batch for AFCAT Reasoning, Maths, English & GK." },
+    { id: "agniveer-prep", cat: "Agniveer", title: "Agniveer Preparation", type: "Free", price: 0, color: "#b45309", faculty: "Subedar Vikram Singh", lang: "Hindi", lectures: 95, validity: "Lifetime", desc: "Written CEE + 1600m army physical guidance for Agniveer aspirants." },
+    { id: "ssb-prep", cat: "SSB", title: "SSB Preparation", type: "Paid", price: 4499, color: "#be123c", faculty: "Col. R. S. Rathore", lang: "English & Hindi", lectures: 110, validity: "6 Months", desc: "5-day SSB procedure: OIR, PPDT, WAT, SRT, TAT, GTO, and Personal Interview." }
+  ];
+
+  let enrolledIds = JSON.parse(localStorage.getItem('vp_enrolled') || '["agniveer-prep"]');
+  let payHistory = JSON.parse(localStorage.getItem('vp_payments') || '[{"course":"Agniveer Preparation","amount":"Free","status":"Active"}]');
+  let physLogs = JSON.parse(localStorage.getItem('vp_phys') || '[{"d":"Sample","t":"05:32.40","s":"PASS"}]');
+
+  const i18n = {
+    en: {
+      top_notice: "🚀 Admissions Open for NDA, CDS, AFCAT, Agniveer & SSB Batches 2027 — Flat 20% Scholarship!",
+      tagline: "DEFENCE EDUCATION", nav_home: "Home", nav_courses: "All Courses",
+      nav_student: "Student Portal", nav_admin: "Admin / Teacher", nav_updates: "Defence Updates",
+      btn_login: "Portal Login", hero_badge: "🇮🇳 India's Trusted Defence Learning Portal",
+      hero_title: "Your Complete Path to Armed Forces Selection",
+      hero_desc: "Find your defence exam & course right from the homepage — NDA, CDS, AFCAT, Agniveer & SSB with live classes, mock tests, and 1600m physical tracking.",
+      btn_explore: "Explore Courses", btn_dashboard: "Open Student Portal",
+      home_courses_title: "Popular Defence Courses", view_all: "View All Courses →",
+      faculty_title: "Faculty & Mentors", trust_title: "Results & Success Stories",
+      cat_title: "Explore Our Defence Courses", filter_title: "Filters",
+      ad_label: "Responsive Advertisement Slot (Google AdSense)"
+    },
+    hi: {
+      top_notice: "🚀 NDA, CDS, AFCAT, अग्निवीर एवं SSB बैच 2027 में प्रवेश प्रारंभ — 20% छात्रवृत्ति!",
+      tagline: "रक्षा शिक्षा पोर्टल", nav_home: "होम", nav_courses: "सभी कोर्स",
+      nav_student: "स्टूडेंट पोर्टल", nav_admin: "एडमिन / टीचर", nav_updates: "रक्षा अपडेट्स",
+      btn_login: "पोर्टल लॉगिन", hero_badge: "🇮🇳 रक्षा परीक्षा तैयारी का विश्वसनीय पोर्टल",
+      hero_title: "सशस्त्र सेना में चयन का आपका संपूर्ण मार्ग",
+      hero_desc: "होमपेज से ही अपनी परीक्षा और कोर्स चुनें — NDA, CDS, AFCAT, अग्निवीर और SSB की लाइव क्लास, मॉक टेस्ट एवं 1600m फिजिकल ट्रैकर के साथ।",
+      btn_explore: "कोर्स देखें", btn_dashboard: "स्टूडेंट पोर्टल खोलें",
+      home_courses_title: "लोकप्रिय रक्षा कोर्स", view_all: "सभी कोर्स देखें →",
+      faculty_title: "शिक्षक एवं मेंटर्स", trust_title: "परिणाम और सफलता की कहानियाँ",
+      cat_title: "हमारे सभी रक्षा कोर्स", filter_title: "फ़िल्टर",
+      ad_label: "विज्ञापन स्थान (Google AdSense)"
+    }
+  };
+
+  let lang = localStorage.getItem('vp_lang') || 'en';
+  let theme = localStorage.getItem('vp_theme') || 'light';
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.dataset.i18n;
+      if (i18n[lang][k]) el.textContent = i18n[lang][k];
+    });
+    document.getElementById('lang-btn').textContent = lang === 'en' ? 'हिं' : 'EN';
+  }
+  function toggleLang() { lang = lang === 'en' ? 'hi' : 'en'; localStorage.setItem('vp_lang', lang); applyLang(); }
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.getElementById('theme-btn').textContent = theme === 'light' ? '🌙' : '☀️';
+  }
+  function toggleTheme() { theme = theme === 'light' ? 'dark' : 'light'; localStorage.setItem('vp_theme', theme); applyTheme(); }
+
+  function goView(v) {
+    document.querySelectorAll('.view').forEach(x => x.classList.add('hidden'));
+    document.getElementById('view-' + v).classList.remove('hidden');
+    document.querySelectorAll('.nav-link, .pill').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+    location.hash = v;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function courseCardHTML(c) {
+    return `
+      <div class="course-card">
+        <div class="course-banner" style="background:${c.color};">
+          <span>${c.title}</span>
+          <span class="badge" style="background:rgba(255,255,255,0.22);color:#fff;">${c.cat}</span>
+        </div>
+        <div class="course-body">
+          <div class="course-meta"><span>👨‍🏫 ${c.faculty}</span><span>🎥 ${c.lectures} Lectures</span></div>
+          <p style="font-size:0.8rem;color:var(--muted);flex:1;">${c.desc}</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+            <strong style="color:var(--primary-dark);font-size:1rem;">${c.price === 0 ? 'Free' : '₹' + c.price}</strong>
+            <button class="btn btn-sm" onclick="openCourse('${c.id}')">Course Details</button>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function renderCatalogue() {
+    const q = document.getElementById('f-search').value.toLowerCase();
+    const cat = document.getElementById('f-cat').value;
+    const type = document.getElementById('f-type').value;
+    const filtered = courses.filter(c =>
+      (cat === 'all' || c.cat === cat) &&
+      (type === 'all' || c.type === type) &&
+      (c.title.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q))
+    );
+    document.getElementById('catalogue-grid').innerHTML = filtered.map(courseCardHTML).join('') || '<p>No courses match your filter.</p>';
+  }
+
+  // Change #2: Individual Course Detail View
+  function openCourse(id) {
+    const c = courses.find(x => x.id === id);
+    if (!c) return;
+    document.getElementById('detail-content').innerHTML = `
+      <span class="badge badge-blue">${c.cat} • ${c.type}</span>
+      <h1 style="font-size:1.5rem;margin:8px 0;">${c.title}</h1>
+      <p style="color:var(--muted);margin-bottom:14px;">${c.desc}</p>
+      <div class="grid-4" style="margin-bottom:16px;">
+        <div style="background:var(--surface-alt);padding:10px;border-radius:8px;"><b>Faculty</b><div style="font-size:0.8rem;">${c.faculty}</div></div>
+        <div style="background:var(--surface-alt);padding:10px;border-radius:8px;"><b>Language</b><div style="font-size:0.8rem;">${c.lang}</div></div>
+        <div style="background:var(--surface-alt);padding:10px;border-radius:8px;"><b>Lectures</b><div style="font-size:0.8rem;">${c.lectures}</div></div>
+        <div style="background:var(--surface-alt);padding:10px;border-radius:8px;"><b>Validity</b><div style="font-size:0.8rem;">${c.validity}</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <strong style="font-size:1.4rem;color:var(--primary-dark);">${c.price === 0 ? 'Free' : '₹' + c.price}</strong>
+        <button class="btn btn-amber" onclick="enrollCourse('${c.id}')">${c.price === 0 ? 'Enroll Free & Go to Dashboard' : 'Enroll Now (Razorpay)'}</button>
+      </div>`;
+    goView('detail');
+    location.hash = 'course-' + c.id;
+  }
+
+  // Change #3: Redirect straight to Student Learning Dashboard after enrolling
+  function enrollCourse(id) {
+    const c = courses.find(x => x.id === id);
+    const finish = (statusLabel) => {
+      if (!enrolledIds.includes(c.id)) enrolledIds.push(c.id);
+      payHistory.unshift({ course: c.title, amount: c.price === 0 ? 'Free' : '₹' + c.price, status: statusLabel });
+      localStorage.setItem('vp_enrolled', JSON.stringify(enrolledIds));
+      localStorage.setItem('vp_payments', JSON.stringify(payHistory));
+      renderStudentPortal();
+      goView('student');
+    };
+    if (c.price === 0 || RAZORPAY_KEY_ID.includes('XXXX') || typeof Razorpay === 'undefined') {
+      alert('Enrolled in ' + c.title + '! Redirecting to your Student Learning Dashboard.');
+      return finish('Enrolled (Demo)');
+    }
+    const rzp = new Razorpay({
+      key: RAZORPAY_KEY_ID, amount: c.price * 100, currency: 'INR',
+      name: 'VeerPath Pro', description: c.title,
+      handler: () => finish('Paid')
+    });
+    rzp.open();
+  }
+
+  // Student Portal tabs
+  function stTab(id, btn) {
+    document.querySelectorAll('.st-panel').forEach(p => p.classList.add('hidden'));
+    document.getElementById('st-' + id).classList.remove('hidden');
+    document.querySelectorAll('.portal-nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  function renderStudentPortal() {
+    document.getElementById('st-enrolled-count').textContent = enrolledIds.length;
+    document.getElementById('my-courses-list').innerHTML = enrolledIds.map(id => {
+      const c = courses.find(x => x.id === id);
+      if (!c) return '';
+      return `<div style="background:var(--surface-alt);padding:12px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:180px;"><strong>${c.title}</strong><div class="progress-bar"><div class="progress-fill" style="width:45%;"></div></div><span style="font-size:0.74rem;color:var(--muted);">45% Completed</span></div>
+        <button class="btn btn-sm" onclick="stTab('lectures', document.querySelectorAll('.portal-nav-btn')[1])">Resume Lesson</button>
+      </div>`;
+    }).join('');
+    document.getElementById('pay-history').innerHTML = payHistory.map(p => `<tr><td>${p.course}</td><td>${p.amount}</td><td><span class="badge badge-green">${p.status}</span></td></tr>`).join('');
+    document.getElementById('phys-logs').innerHTML = physLogs.map(l => `<tr><td>${l.d}</td><td class="mono">${l.t}</td><td>${l.s}</td></tr>`).join('');
+  }
+
+  // Stopwatch
+  let swInt = null, swRun = false, swMs = 0;
+  const fmt = ms => `${String(Math.floor(ms/60000)).padStart(2,'0')}:${String(Math.floor((ms%60000)/1000)).padStart(2,'0')}.${String(Math.floor((ms%1000)/10)).padStart(2,'0')}`;
+  function swToggle() {
+    const b = document.getElementById('sw-btn');
+    if (swRun) { clearInterval(swInt); swRun = false; b.textContent = 'Resume'; }
+    else { const st = Date.now() - swMs; swInt = setInterval(() => { swMs = Date.now() - st; document.getElementById('sw-disp').textContent = fmt(swMs); }, 50); swRun = true; b.textContent = 'Pause'; }
+  }
+  function swReset() { clearInterval(swInt); swRun = false; swMs = 0; document.getElementById('sw-disp').textContent = '00:00.00'; document.getElementById('sw-btn').textContent = 'Start'; }
+  function swSave() {
+    physLogs.unshift({ d: new Date().toLocaleDateString(), t: fmt(swMs), s: swMs > 0 && swMs <= 340000 ? 'PASS' : 'LOGGED' });
+    localStorage.setItem('vp_phys', JSON.stringify(physLogs)); renderStudentPortal();
+  }
+
+  // Quick Quiz & WAT
+  const quizQs = [{ q: 'Where is the National Defence Academy located?', o: ['Dehradun', 'Khadakwasla, Pune', 'Gaya'], a: 1 }];
+  let qAns = null;
+  function renderQuiz() {
+    document.getElementById('quiz-box').innerHTML = `<p style="font-weight:700;margin-bottom:8px;">${quizQs[0].q}</p>` +
+      quizQs[0].o.map((x, i) => `<button class="btn ${qAns===i?'btn-amber':'btn-outline'} btn-sm" style="margin-right:6px;" onclick="qAns=${i};renderQuiz()">${x}</button>`).join('');
+  }
+  function submitQuiz() {
+    document.getElementById('quiz-out').innerHTML = qAns === 1
+      ? '<span class="badge badge-green">Correct! +4 Marks</span>'
+      : '<span class="badge badge-amber">Incorrect. Answer: Khadakwasla, Pune</span>';
+  }
+  const words = ['COURAGE', 'DISCIPLINE', 'LEADERSHIP', 'DUTY']; let wi = 0, wc = 0;
+  function nextWat() {
+    if (document.getElementById('wat-inp').value.trim()) { wc++; document.getElementById('wat-count').textContent = wc + ' Saved'; }
+    document.getElementById('wat-inp').value = '';
+    wi = (wi + 1) % words.length; document.getElementById('wat-word').textContent = words[wi];
+  }
+
+  // Policies (AdSense)
+  const policies = {
+    about: ['About VeerPath Pro', 'VeerPath Pro is a defence education platform built for NDA, CDS, AFCAT, Agniveer, CAPF, and SSB aspirants across India.'],
+    privacy: ['Privacy Policy', 'We respect user privacy. Local browser storage saves your progress. Google AdSense may use cookies to serve relevant ads.'],
+    terms: ['Terms & Conditions', 'All courses, mock tests, and physical trackers are for educational preparation. Please verify official exam notifications from government portals.'],
+    contact: ['Contact & Admission', 'Email: support@veerpathpro.vercel.app | Phone/WhatsApp: +91 99999 99999']
+  };
+  function openPolicy(k) {
+    document.getElementById('pm-title').textContent = policies[k][0];
+    document.getElementById('pm-body').textContent = policies[k][1];
+    document.getElementById('policy-modal').classList.remove('hidden');
+  }
+
+  // Init
+  document.getElementById('home-course-grid').innerHTML = courses.slice(0, 6).map(courseCardHTML).join('');
+  renderCatalogue();
+  renderStudentPortal();
+  renderQuiz();
+  applyTheme();
+  applyLang();
+</script>
+</body>
+</html>
